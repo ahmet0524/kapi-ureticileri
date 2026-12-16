@@ -7,232 +7,232 @@
     {
       "source": "/en",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/en/:path*",
-      "destination": "/:path*",
-      "permanent": true
+      "source": "/en/(.*)",
+      "destination": "/$1",
+      "statusCode": 301
     },
     {
       "source": "/sitemap.xml",
       "destination": "/sitemap_index.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/portfolio-item/elitpan-serisi/",
       "destination": "/elitpan-interior-door-manufacturer/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/elitpan-serisi/",
       "destination": "/elitpan-interior-door-manufacturer/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/portfolio-item/hastane-serisi/",
       "destination": "/high-quality-interior-wooden-doors-for-hospitals/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/hastane-serisi/",
       "destination": "/high-quality-interior-wooden-doors-for-hospitals/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/portfolio-item/otel-serisi/",
       "destination": "/interior-wooden-doors-manufacturer-for-hotels/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/otel-serisi/",
       "destination": "/interior-wooden-doors-manufacturer-for-hotels/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/portfolio-item/laminoks-serisi/",
       "destination": "/wholesale-laminox-interior-doors/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/laminoks-serisi/",
       "destination": "/wholesale-laminox-interior-doors/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/shop/:path*",
+      "source": "/shop/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/product/:path*",
+      "source": "/product/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/product-category/:path*",
+      "source": "/product-category/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/product-tag/:path*",
+      "source": "/product-tag/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/cart/:path*",
+      "source": "/cart/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/checkout/:path*",
+      "source": "/checkout/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/my-account/:path*",
+      "source": "/my-account/(.*)",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/feed/:path*",
+      "source": "/feed/(.*)",
       "destination": "/blogs/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/comments/feed/:path*",
+      "source": "/comments/feed/(.*)",
       "destination": "/blogs/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tr/elitpan-serisi/",
       "destination": "/tr/elitpan-interior-door-manufacturer/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tr/hastane-serisi/",
       "destination": "/tr/high-quality-interior-wooden-doors-for-hospitals/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tr/otel-serisi/",
       "destination": "/tr/interior-wooden-doors-manufacturer-for-hotels/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tr/laminoks-serisi/",
       "destination": "/tr/wholesale-laminox-interior-doors/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/shop/:path*",
+      "source": "/tr/shop/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/product/:path*",
+      "source": "/tr/product/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/product-category/:path*",
+      "source": "/tr/product-category/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/product-tag/:path*",
+      "source": "/tr/product-tag/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/cart/:path*",
+      "source": "/tr/cart/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/checkout/:path*",
+      "source": "/tr/checkout/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/my-account/:path*",
+      "source": "/tr/my-account/(.*)",
       "destination": "/tr/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/feed/:path*",
+      "source": "/tr/feed/(.*)",
       "destination": "/tr/blogs/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/tr/comments/feed/:path*",
+      "source": "/tr/comments/feed/(.*)",
       "destination": "/tr/blogs/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ar/elitpan-serisi/",
       "destination": "/ar/elitpan-interior-door-manufacturer/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ar/hastane-serisi/",
       "destination": "/ar/high-quality-interior-wooden-doors-for-hospitals/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ar/otel-serisi/",
       "destination": "/ar/interior-wooden-doors-manufacturer-for-hotels/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ar/laminoks-serisi/",
       "destination": "/ar/wholesale-laminox-interior-doors/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/shop/:path*",
+      "source": "/ar/shop/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/product/:path*",
+      "source": "/ar/product/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/product-category/:path*",
+      "source": "/ar/product-category/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/product-tag/:path*",
+      "source": "/ar/product-tag/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/cart/:path*",
+      "source": "/ar/cart/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/checkout/:path*",
+      "source": "/ar/checkout/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/my-account/:path*",
+      "source": "/ar/my-account/(.*)",
       "destination": "/ar/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/feed/:path*",
+      "source": "/ar/feed/(.*)",
       "destination": "/ar/blogs/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/ar/comments/feed/:path*",
+      "source": "/ar/comments/feed/(.*)",
       "destination": "/ar/blogs/",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "headers": [
