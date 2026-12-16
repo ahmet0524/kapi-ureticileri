@@ -1,71 +1,271 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
   "framework": "astro",
-
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/en",
-      "destination": "/en/index.html"
-    },
-    {
-      "source": "/ar",
-      "destination": "/ar/index.html"
-    }
-  ],
-
+  "trailingSlash": true,
   "redirects": [
     {
-      "source": "/index.html",
+      "source": "/en",
       "destination": "/",
-      "permanent": false
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-item/elitpan-serisi/",
+      "destination": "/elitpan-interior-door-manufacturer/",
+      "permanent": true
+    },
+    {
+      "source": "/elitpan-serisi/",
+      "destination": "/elitpan-interior-door-manufacturer/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-item/hastane-serisi/",
+      "destination": "/high-quality-interior-wooden-doors-for-hospitals/",
+      "permanent": true
+    },
+    {
+      "source": "/hastane-serisi/",
+      "destination": "/high-quality-interior-wooden-doors-for-hospitals/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-item/otel-serisi/",
+      "destination": "/interior-wooden-doors-manufacturer-for-hotels/",
+      "permanent": true
+    },
+    {
+      "source": "/otel-serisi/",
+      "destination": "/interior-wooden-doors-manufacturer-for-hotels/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-item/laminoks-serisi/",
+      "destination": "/wholesale-laminox-interior-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/laminoks-serisi/",
+      "destination": "/wholesale-laminox-interior-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-tag/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cart/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/my-account/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/:path*",
+      "destination": "/blogs/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/:path*",
+      "destination": "/blogs/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/elitpan-serisi/",
+      "destination": "/tr/elitpan-interior-door-manufacturer/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/hastane-serisi/",
+      "destination": "/tr/high-quality-interior-wooden-doors-for-hospitals/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/otel-serisi/",
+      "destination": "/tr/interior-wooden-doors-manufacturer-for-hotels/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/laminoks-serisi/",
+      "destination": "/tr/wholesale-laminox-interior-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/shop/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/product/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/product-category/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/product-tag/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/cart/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/checkout/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/my-account/:path*",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/feed/:path*",
+      "destination": "/tr/blogs/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/comments/feed/:path*",
+      "destination": "/tr/blogs/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/elitpan-serisi/",
+      "destination": "/ar/elitpan-interior-door-manufacturer/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/hastane-serisi/",
+      "destination": "/ar/high-quality-interior-wooden-doors-for-hospitals/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/otel-serisi/",
+      "destination": "/ar/interior-wooden-doors-manufacturer-for-hotels/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/laminoks-serisi/",
+      "destination": "/ar/wholesale-laminox-interior-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/shop/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/product/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/product-category/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/product-tag/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/cart/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/checkout/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/my-account/:path*",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/feed/:path*",
+      "destination": "/ar/blogs/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/comments/feed/:path*",
+      "destination": "/ar/blogs/",
+      "permanent": true
     }
   ],
-
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/wp-content/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
       ]
     },
     {
-      "source": "/(.*).(webp|svg|jpg|png)",
+      "source": "/wp-includes/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/robots.txt",
-      "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=86400" }
-      ]
-    },
-    {
-      "source": "/sitemap.xml",
-      "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
       ]
     }
-  ],
-
-  "trailingSlash": false
+  ]
 }

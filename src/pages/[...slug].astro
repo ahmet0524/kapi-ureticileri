@@ -1,0 +1,15 @@
+---
+// Tüm WordPress URL'leri (3 dil) tek rotadan üretilir.
+import WpLayout from '../layouts/WpLayout.astro';
+import { pages, type WpPage } from '../lib/wp';
+
+export function getStaticPaths() {
+  return pages.filter((page) => page.path !== '/404/').map((page) => ({
+    params: { slug: page.path.replace(/^\/|\/$/g, '') || undefined },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: WpPage };
+---
+<WpLayout page={page} />

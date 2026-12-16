@@ -1,62 +1,79 @@
-# Astro Starter Kit: Blog
+# cihanpandoor.com — Astro (WordPress'ten taşındı)
+
+WordPress sitesinin (Archicon teması + Elementor/WPBakery + qTranslate-X) statik Astro kopyası.
+Görünüm, tema CSS/JS dosyaları aynen kullanıldığı için orijinale çok yakındır.
+**Tüm URL'ler WordPress ile aynıdır**, dil sürümleri dahil.
+
+## URL yapısı
+
+| Dil | Adres | Not |
+|---|---|---|
+| İngilizce (varsayılan) | `/slug/` | x-default |
+| Türkçe | `/tr/slug/` | |
+| Arapça | `/ar/slug/` | `dir="rtl"` |
+| `/en/slug/` | → `/slug/` 301 | WordPress'te de köke gidiyordu |
+
+Görseller de aynı yollarda: `/wp-content/uploads/...` (Google Görseller'deki adresler kırılmaz).
+
+Her sayfada self-canonical + `hreflang` (tr, en, ar, x-default) üretilir.
+Sitemap'ler Yoast ile aynı adlarla: `/sitemap_index.xml`, `/page-sitemap.xml`, `/post-sitemap.xml`, `/portfolio-item-sitemap.xml` ...
+
+## Klasörler
+
+```
+src/
+  pages/[...slug].astro   tüm sayfalar bu tek rotadan üretilir
+  pages/[name].xml.ts     sitemap'ler
+  layouts/WpLayout.astro  <head> (title, canonical, hreflang) + tema iskeleti
+  lib/wp.ts               veri okuma yardımcıları
+  wp/
+    pages.json            her URL için: dil, başlık, açıklama, robots, head/tail blokları
+    blocks.json           sayfalarda tekrar eden <link>/<style>/<script> blokları
+    chrome/*.html         header ve footer (dil başına)
+    content/{en,tr,ar}/   sayfa içerikleri (düz HTML — buradan düzenlenir)
+    sitemaps.json         sitemap grupları
+public/
+  wp-content/, wp-includes/   tema, eklenti ve yüklenen dosyalar (WordPress ile aynı yollar)
+  _redirects                  Netlify kalıcı yönlendirmeleri
+  cp-static.js / .css         aktif menü + form gönderimi
+scripts/wp-import/        WordPress'ten yeniden içe aktarma betikleri
+```
+
+## İçerik düzenleme
+
+- Metin/görsel değişikliği: `src/wp/content/<dil>/<slug>.html` dosyasını düzenleyin.
+- Başlık / meta açıklama: `src/wp/pages.json` içindeki ilgili kayıt (`title`, `description` ve `head` bloklarındaki meta).
+- Menü / footer: `src/wp/chrome/` altındaki dosyalar (her dil için ayrı; `{{ALT_TR}}` gibi yer tutucular dil bağlantılarıdır).
+
+## Formlar
+
+İletişim (Contact Form 7) ve Teklif Al (Elfsight) formları aynı görünümle statik forma çevrildi ve
+[Web3Forms](https://web3forms.com) ile gönderilir. Anahtar `.env` içinde:
+
+```
+PUBLIC_WEB3FORMS_KEY=...
+```
+
+Barındırma panelinde (Netlify/Vercel) de aynı ortam değişkeni tanımlı olmalı. E-postalar, anahtarın
+bağlı olduğu Web3Forms hesabındaki adrese gider.
+
+## Komutlar
 
 ```sh
-npm create astro@latest -- --template blog
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # dist/
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## WordPress'ten yeniden içe aktarma
 
-Features:
+WordPress kapatılmadan önce içerik güncellenirse:
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+python scripts/wp-import/crawl.py  <tmp>            # <tmp>/seeds.txt: sitemap URL'leri
+python scripts/wp-import/assets.py <tmp> public
+python scripts/wp-import/convert.py <tmp> .
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+(Python 3 + `requests beautifulsoup4 lxml truststore` gerekir.)

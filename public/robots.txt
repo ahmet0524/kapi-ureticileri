@@ -1,3 +1,37 @@
 User-agent: *
-Allow: /
-Sitemap: https://kapi-ureticileri.vercel.app/sitemap.xml
+Disallow: /wp-content/uploads/wc-logs/
+Disallow: /wp-content/uploads/woocommerce_transient_files/
+Disallow: /wp-content/uploads/woocommerce_uploads/
+Disallow: /wp-admin/
+Disallow: /cookie-policy
+Disallow: /privacy-policy
+Disallow: /product-category/interior/
+Disallow: /shop/
+Disallow: /product-category/architecture/
+Disallow: /en/product-category
+Disallow: /ar/product-category
+Disallow: /product-category/
+Disallow: /product-tag/
+Disallow: /product/
+Disallow: /ar/shop/
+Disallow: /en/shop/
+Disallow: /shop/
+Disallow: /2022/
+Disallow: /kvkk-acik-riza-metni/
+Disallow: /en/cerez-politikasi/
+Disallow: /testimonials-category/
+Disallow: /en/kvkk-acik-riza-metni/
+Disallow: /ar/kvkk-acik-riza-metni/
+Disallow: /en/shop/
+Disallow: /en/product/
+Disallow: /en/comments
+Disallow: /en/portfolio-category/ic-oda-kapilarimiz/
+Disallow: /Cihanpandoor-veri-ihlali-Bildirim-Formu.pdf
+Disallow: /cerez-politikasi/
+
+
+
+Allow: /wp-admin/admin-ajax.php
+
+# Sitemap link for Yoast
+Sitemap: https://www.cihanpandoor.com/sitemap_index.xml

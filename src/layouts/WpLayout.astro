@@ -1,0 +1,43 @@
+---
+// WordPress sayfasını tema (Archicon) iskeletiyle birlikte basar.
+import { blocks, chrome, content, alternates, langPath, SITE, type WpPage } from '../lib/wp';
+
+interface Props { page: WpPage }
+const { page } = Astro.props;
+
+const isError = page.path === '/404/';
+const canonical = SITE + page.path;
+const fill = (html: string) =>
+  html
+    .replaceAll('{{ALT_TR}}', langPath('tr', page.base))
+    .replaceAll('{{ALT_EN}}', langPath('en', page.base))
+    .replaceAll('{{ALT_AR}}', langPath('ar', page.base))
+    .replaceAll('{{WEB3FORMS_KEY}}', import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '');
+
+const head = page.head.map((k) => blocks[k]).join('\n');
+const tail = page.tail.map((k) => blocks[k]).join('\n');
+---
+<!DOCTYPE html>
+<html lang={page.htmlLang} dir={page.dir ?? undefined}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+<title>{page.title}</title>
+{isError ? <meta name="robots" content="noindex, follow" /> : (
+  <>
+    <link rel="canonical" href={canonical} />
+    {alternates(page).map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <meta property="og:url" content={canonical} />
+  </>
+)}
+<Fragment set:html={head} />
+<link rel="stylesheet" href="/cp-static.css" />
+</head>
+<body {...page.bodyAttrs}>
+<Fragment set:html={fill(chrome(page.before))} />
+<Fragment set:html={fill(content(page))} />
+<Fragment set:html={fill(chrome(page.after))} />
+<Fragment set:html={tail} />
+<script is:inline src="/cp-static.js"></script>
+</body>
+</html>

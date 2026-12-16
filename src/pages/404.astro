@@ -1,0 +1,8 @@
+---
+// WordPress temasının 404 sayfası (dist/404.html; Netlify/Vercel otomatik kullanır).
+import WpLayout from '../layouts/WpLayout.astro';
+import { pages } from '../lib/wp';
+
+const page = pages.find((p) => p.path === '/404/')!;
+---
+<WpLayout page={page} />

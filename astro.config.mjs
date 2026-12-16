@@ -1,44 +1,19 @@
-// ============================================
-// astro.config.mjs - Production-Ready Config
-// ============================================
-
+// cihanpandoor.com: WordPress'ten taşınan statik Astro sitesi.
+// URL yapısı WordPress (qTranslate-X) ile birebir aynı:
+//   /slug/      -> İngilizce (varsayılan dil)
+//   /tr/slug/   -> Türkçe
+//   /ar/slug/   -> Arapça
+//   /en/slug/   -> 301 ile /slug/ adresine (public/_redirects + vercel.json)
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 
 export default defineConfig({
-  site: 'https://cihanpandoor.netlify.app',
+  site: 'https://www.cihanpandoor.com',
   output: 'static',
-
-  // ✅ i18n yapılandırması
-  i18n: {
-    defaultLocale: 'tr',
-    locales: ['tr', 'en', 'ar'],
-    routing: {
-      prefixDefaultLocale: false,
-      // Vercel için fallback stratejisi
-      fallbackType: 'redirect'
-    }
-  },
-
-  integrations: [mdx()],
-
+  trailingSlash: 'always',
   build: {
-    assets: 'assets',
-    // Vercel için optimize edilmiş build
-    format: 'directory'
+    format: 'directory',
+    assets: '_astro',
   },
-
-  // Vercel deployment için
-  trailingSlash: 'ignore',
-
-  // Build hooks
-  vite: {
-    build: {
-      rollupOptions: {
-        output: {
-          manualChunks: undefined
-        }
-      }
-    }
-  }
+  // WordPress HTML'i olduğu gibi basılıyor; Astro sıkıştırması boşlukları bozmasın.
+  compressHTML: false,
 });
